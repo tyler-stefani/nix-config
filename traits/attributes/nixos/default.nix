@@ -30,6 +30,8 @@
         };
       };
 
+      systemd.services.nscd.stopIfChanged = false;
+
       programs.nh = {
         enable = true;
         clean.enable = true;
