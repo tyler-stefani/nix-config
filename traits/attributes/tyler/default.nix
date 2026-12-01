@@ -28,6 +28,7 @@
         openssh.authorizedKeys.keys = lib.mkIf config.services.openssh.enable [
           "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK5w7m9bwtX1tMoxmOKfDRPUeN4scTtpnBTNHdkI8Wgt tyler"
         ];
+        linger = true;
       };
     };
 }

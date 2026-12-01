@@ -80,7 +80,11 @@ with lib;
     };
     "${username}@bubblegum" = mkHome {
       system = "x86_64-linux";
-      traits = with traits; [ programs.git ];
+      traits = with traits; [
+        programs.git
+        programs.multiplexer
+        services.multiplexer
+      ];
       deploy = {
         enable = true;
         inherit username;
@@ -89,7 +93,11 @@ with lib;
     };
     "${username}@coconut" = mkHome {
       system = "x86_64-linux";
-      traits = with traits; [ programs.git ];
+      traits = with traits; [
+        programs.git
+        programs.multiplexer
+        services.multiplexer
+      ];
       deploy = {
         enable = true;
         inherit username;

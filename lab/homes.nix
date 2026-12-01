@@ -51,6 +51,7 @@ in
           inputs.nixvim.homeModules.nixvim
           inputs.stylix.homeModules.stylix
           inputs.nix-index-database.homeModules.default
+          inputs.rex.homeManagerModules.default
           value.config
         ]
         ++ builtins.attrValues config.flake.homeModules
