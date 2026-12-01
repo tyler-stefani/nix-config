@@ -29,23 +29,32 @@
       ];
       boot.kernelModules = [ "kvm-intel" ];
 
-      fileSystems."/home" = {
-        fsType = "mergerfs";
-        device = "/mnt/merge/*";
-        depends = [
-          "/mnt/merge/01"
-          "/mnt/merge/02"
-          "/mnt/merge/03"
-        ];
-        options = [
-          "allow_other"
-          "use_ino"
-          "cache.files=partial"
-          "dropcacheonclose=true"
-          "category.create=mfs"
-        ];
-        noCheck = true;
-      };
+      fileSystems =
+        let
+          pool = branches: {
+            fsType = "mergerfs";
+            device = "${branches}/*";
+            depends = [
+              "${branches}/01"
+              "${branches}/02"
+              "${branches}/03"
+            ];
+            options = [
+              "allow_other"
+              "use_ino"
+              "cache.files=partial"
+              "dropcacheonclose=true"
+              "category.create=mfs"
+            ];
+            noCheck = true;
+          };
+        in
+        {
+          "/home" = pool "/mnt/merge";
+          "/home/tyler/data" = pool "/mnt/data";
+          "/home/tyler/state" = pool "/mnt/state";
+          "/home/tyler/media" = pool "/mnt/media";
+        };
 
       networking = {
         hostName = "coconut";

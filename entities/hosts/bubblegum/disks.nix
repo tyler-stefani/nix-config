@@ -41,7 +41,7 @@
                   };
                   "@home".mountpoint = "/home";
                   "@data".mountpoint = "/home/tyler/data";
-                  "@config".mountpoint = "/home/tyler/config";
+                  "@state".mountpoint = "/home/tyler/state";
                   "@media".mountpoint = "/home/tyler/media";
                 };
               };

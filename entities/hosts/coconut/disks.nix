@@ -35,15 +35,15 @@
                   "@fast".mountpoint = "/home/tyler/fast";
                   "@home".mountpoint = "/mnt/merge/01";
                   "@data" = {
-                    mountpoint = "/mnt/merge/01/data";
+                    mountpoint = "/mnt/data/01";
                     mountOptions = [ "noatime" ];
                   };
-                  "@config" = {
-                    mountpoint = "/mnt/merge/01/config";
+                  "@state" = {
+                    mountpoint = "/mnt/state/01";
                     mountOptions = [ "noatime" ];
                   };
                   "@media" = {
-                    mountpoint = "/mnt/merge/01/media";
+                    mountpoint = "/mnt/media/01";
                     mountOptions = [ "noatime" ];
                   };
                 };
@@ -76,15 +76,15 @@
                     mountOptions = [ "noatime" ];
                   };
                   "@data" = {
-                    mountpoint = "/mnt/merge/02/data";
+                    mountpoint = "/mnt/data/02";
                     mountOptions = [ "noatime" ];
                   };
-                  "@config" = {
-                    mountpoint = "/mnt/merge/02/config";
+                  "@state" = {
+                    mountpoint = "/mnt/state/02";
                     mountOptions = [ "noatime" ];
                   };
                   "@media" = {
-                    mountpoint = "/mnt/merge/02/media";
+                    mountpoint = "/mnt/media/02";
                     mountOptions = [ "noatime" ];
                   };
                 };
@@ -110,15 +110,15 @@
                     mountOptions = [ "noatime" ];
                   };
                   "@data" = {
-                    mountpoint = "/mnt/merge/03/data";
+                    mountpoint = "/mnt/data/03";
                     mountOptions = [ "noatime" ];
                   };
-                  "@config" = {
-                    mountpoint = "/mnt/merge/03/config";
+                  "@state" = {
+                    mountpoint = "/mnt/state/03";
                     mountOptions = [ "noatime" ];
                   };
                   "@media" = {
-                    mountpoint = "/mnt/merge/03/media";
+                    mountpoint = "/mnt/media/03";
                     mountOptions = [ "noatime" ];
                   };
                 };
