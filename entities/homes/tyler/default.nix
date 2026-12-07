@@ -59,6 +59,8 @@ with lib;
         programs.graphical-editor
         programs.email
         programs.music
+        programs.multiplexer
+        services.multiplexer
         programs.terminal
         programs.git
       ];
@@ -82,7 +84,6 @@ with lib;
       system = "x86_64-linux";
       traits = with traits; [
         programs.git
-        programs.multiplexer
         services.multiplexer
       ];
       deploy = {
@@ -95,7 +96,6 @@ with lib;
       system = "x86_64-linux";
       traits = with traits; [
         programs.git
-        programs.multiplexer
         services.multiplexer
       ];
       deploy = {
@@ -122,7 +122,10 @@ with lib;
     };
     "${username}@peppermint" = mkHome {
       system = "aarch64-darwin";
-      traits = with traits; [ programs.git-work ];
+      traits = with traits; [
+        programs.git-work
+        programs.multiplexer
+      ];
       config = {
         home.homeDirectory = mkForce "/Users/tylerstefani";
       };

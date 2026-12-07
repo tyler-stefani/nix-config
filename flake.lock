@@ -213,6 +213,26 @@
         "type": "github"
       }
     },
+    "herdr-app": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796344844,
+        "narHash": "sha256-9ISKZSEBmI4p3MkDhNPPFwkboBp+AjnQjY47ecbquDM=",
+        "owner": "rodeyseijkens",
+        "repo": "herdr-app-nix",
+        "rev": "055701143a69a7a0098bf607d4c4ba7ddfe3df55",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rodeyseijkens",
+        "repo": "herdr-app-nix",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -403,6 +423,7 @@
         "disko": "disko",
         "extras": "extras",
         "flake-parts": "flake-parts",
+        "herdr-app": "herdr-app",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "nix-index-database": "nix-index-database",

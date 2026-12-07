@@ -46,6 +46,7 @@ in
         pkgs = import inputs.nixpkgs { inherit (value) system; };
         extraSpecialArgs = {
           nixpkgs-unstable = import inputs.nixpkgs-unstable { inherit (value) system; };
+          herdr = inputs.herdr-app.packages.${value.system} or { };
         };
         modules = [
           inputs.nixvim.homeModules.nixvim

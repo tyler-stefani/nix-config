@@ -4,6 +4,10 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.05";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs?ref=nixos-unstable";
+    herdr-app = {
+      url = "github:rodeyseijkens/herdr-app-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     extras = {
       url = "git+ssh://git@github.com/tyler-stefani/nix-extras";
       inputs.nixpkgs.follows = "nixpkgs";
