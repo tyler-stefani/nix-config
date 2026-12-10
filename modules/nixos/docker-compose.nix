@@ -38,6 +38,11 @@
                   default = "";
                   description = "Path to environment files";
                 };
+                restartTriggers = mkOption {
+                  type = types.listOf types.path;
+                  default = [ ];
+                  description = "Paths whose contents restart the stack when they change";
+                };
               };
             }
           )
@@ -74,7 +79,7 @@
                 Restart = "always";
               };
 
-              restartTriggers = [ composeFile ];
+              restartTriggers = [ composeFile ] ++ value.restartTriggers;
             })
           ) cfg;
         };
