@@ -4,7 +4,12 @@
   lab.traits.services.auth.nixos = {
     hostname = "auth-server";
     module =
-      { config, mounts, ... }:
+      {
+        config,
+        mounts,
+        networking,
+        ...
+      }:
       let
         dataDir = "${mounts.config}/authentik/data";
         mediaDir = "${mounts.config}/authentik/media";
@@ -24,6 +29,8 @@
             MEDIA_DIR = mediaDir;
             TEMPLATES_DIR = templatesDir;
             CERTS_DIR = certsDir;
+            EDGE_CONFIG = "${./Caddyfile}";
+            EDGE_PORT = toString networking.ports.auth-edge;
           };
         };
         services.restic.serviceBackups.auth = {

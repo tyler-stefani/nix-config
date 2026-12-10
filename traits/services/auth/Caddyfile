@@ -1,0 +1,13 @@
+:8080 {
+	@authentik host {$EDGE_HOST}
+	handle @authentik {
+		reverse_proxy auth-server:9000 {
+			header_up X-Forwarded-Proto https
+		}
+	}
+	handle {
+		reverse_proxy auth-proxy:9000 {
+			header_up X-Forwarded-Proto https
+		}
+	}
+}

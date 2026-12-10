@@ -52,7 +52,7 @@ let
     };
     networking = mkOption {
       default = { };
-      description = "IP addresses which are claimed by this host";
+      description = "Addresses and ports which are claimed by this host";
       type = types.submodule {
         options = {
           ips = mkOption {
@@ -72,6 +72,11 @@ let
                 };
               };
             };
+          };
+          ports = mkOption {
+            type = types.attrsOf types.port;
+            default = { };
+            description = "Host ports claimed by services, keyed by the service which binds them";
           };
           macs = mkOption {
             default = { };
