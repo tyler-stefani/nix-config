@@ -1,0 +1,32 @@
+services:
+  pds:
+    container_name: pds
+    image: ghcr.io/bluesky-social/pds:${PDS_VERSION}
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE_PATH}
+    environment:
+      PDS_HOSTNAME: ${PDS_HOSTNAME}
+      PDS_DATA_DIRECTORY: /pds
+      PDS_BLOBSTORE_DISK_LOCATION: /pds/blocks
+    volumes:
+      - ${DATA_DIR}:/pds
+    expose:
+      - 3000
+    networks:
+      - pds
+
+  edge:
+    container_name: pds-edge
+    image: docker.io/library/caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - ${EDGE_PORT}:8080
+    volumes:
+      - ${EDGE_CONFIG}:/etc/caddy/Caddyfile:ro
+    networks:
+      - pds
+
+networks:
+  pds:
+    name: pds

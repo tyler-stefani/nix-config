@@ -27,6 +27,7 @@ in
       services.dash
       services.dns
       services.home-automation
+      services.pds
       services.search
       services.wiki
     ];
@@ -42,6 +43,7 @@ in
       };
       ports = {
         auth-edge = 8080;
+        pds-edge = 8081;
       };
       macs = {
         dns = "02:00:00:00:00:68";
