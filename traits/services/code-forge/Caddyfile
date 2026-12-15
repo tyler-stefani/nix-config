@@ -1,0 +1,5 @@
+:8080 {
+	reverse_proxy knot:5555 {
+		header_up X-Forwarded-Proto https
+	}
+}

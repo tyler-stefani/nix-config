@@ -1,0 +1,47 @@
+services:
+  knot:
+    container_name: code-forge-knot
+    image: atcr.io/tangled.org/knot:${KNOT_VERSION}
+    restart: unless-stopped
+    env_file:
+      - ${ENV_FILE_PATH}
+    environment:
+      KNOT_HOSTNAME: ${KNOT_HOSTNAME}
+      KNOT_ADMINS: ${KNOT_ADMINS}
+      KNOT_CONTACT_EMAIL: ${KNOT_CONTACT_EMAIL}
+      KNOT_SCAN_PATH: /data/repos
+      KNOT_LFS_STORE_PATH: /data/lfs
+      KNOT_SEALED_KEY_FILE: /data/secrets/sealed-keys
+      KNOT_SSH_HOST_KEY_FILE: /data/ssh/host_key
+      KNOT_MASTER_KEY_ENV: KNOT_MASTER_KEY
+      KNOT_PLC_DIRECTORY: https://plc.directory
+      KNOT_XRPC_TRUSTED_PROXY_HEADER: x-forwarded-for
+      KNOT_XRPC_TRUSTED_PROXIES: 10.99.240.0/24
+      KNOT_XRPC_EVENTS_MAX_SUBSCRIBERS: "1024"
+      KNOT_XRPC_EVENTS_MAX_PER_PEER: "32"
+    expose:
+      - 5555
+    ports:
+      - ${SSH_PORT}:2222
+    volumes:
+      - ${STATE_DIR}:/data
+    networks:
+      - knot
+
+  edge:
+    container_name: code-forge-edge
+    image: docker.io/library/caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - ${EDGE_PORT}:8080
+    volumes:
+      - ${EDGE_CONFIG}:/etc/caddy/Caddyfile:ro
+    networks:
+      - knot
+
+networks:
+  knot:
+    name: code-forge
+    ipam:
+      config:
+        - subnet: 10.99.240.0/24

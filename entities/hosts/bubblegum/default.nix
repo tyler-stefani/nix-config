@@ -23,6 +23,7 @@ in
       programs.styling
 
       services.auth
+      services.code-forge
       services.contacts
       services.dash
       services.dns
@@ -44,6 +45,8 @@ in
       ports = {
         auth-edge = 8080;
         pds-edge = 8081;
+        code-forge-edge = 8082;
+        code-forge-ssh = 2222;
       };
       macs = {
         dns = "02:00:00:00:00:68";

@@ -113,6 +113,7 @@ services:
     container_name: netbird-proxy
     ports:
       - 53230:51820/udp
+      - 2222:2222/tcp
     restart: unless-stopped
     networks: [netbird]
     depends_on:

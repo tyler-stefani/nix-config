@@ -27,6 +27,14 @@ let
       };
       nixpkgs.config.allowUnfree = true;
       programs.nix-index-database.comma.enable = true;
+      programs.ssh = {
+        enable = true;
+        enableDefaultConfig = false;
+        settings."forge.notsobad.dev" = {
+          Port = 2222;
+          User = "git";
+        };
+      };
       home.stateVersion = "24.11";
     };
 
