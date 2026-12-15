@@ -29,6 +29,8 @@
         firewall.enable = true;
       };
 
+      sops.age.keyFile = "/var/lib/sops-nix/age.key";
+
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
       environment.systemPackages = with pkgs; [

@@ -46,7 +46,7 @@
         openFirewall = true;
       };
 
-      sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+      sops.age.keyFile = "/var/lib/sops-nix/age.key";
 
       environment.systemPackages = with pkgs; [
         git
