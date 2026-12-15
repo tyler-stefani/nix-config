@@ -25,6 +25,16 @@
         };
       };
 
+      programs.jujutsu = {
+        enable = true;
+        settings = {
+          user = {
+            name = "tyler";
+            email = "tyler@notsobad.dev";
+          };
+        };
+      };
+
       stylix.targets = {
         lazygit.enable = true;
       };

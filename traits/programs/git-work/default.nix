@@ -25,6 +25,16 @@
         };
       };
 
+      programs.jujutsu = {
+        enable = true;
+        settings = {
+          user = {
+            name = "tyler";
+            email = "tyler.stefani@topbloc.com";
+          };
+        };
+      };
+
       stylix.targets = {
         lazygit.enable = true;
       };
