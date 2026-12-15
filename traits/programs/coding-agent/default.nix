@@ -4,7 +4,7 @@
     { ... }:
     {
       programs.pi.enable = true;
-      programs.pi.extensions = [ ./pi-extensions/sidebar.ts ];
+      programs.pi.extensions = [ ./pi-extensions/editor.ts ];
       programs.pi.instructions = [ ./AGENTS.md ];
     };
 }
