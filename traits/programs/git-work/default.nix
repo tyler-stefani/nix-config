@@ -3,10 +3,10 @@
   lab.traits.programs.git-work.home =
     { pkgs, ... }:
     {
-      home.packages = with pkgs; [
-        git-crypt
-        lazygit
-      ];
+      programs.lazygit = {
+        enable = true;
+        settings.gui.commitGraphStyle = "classic";
+      };
 
       programs.git = {
         enable = true;
