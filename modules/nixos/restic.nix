@@ -154,9 +154,12 @@
           let
             timerConfig = value: value.timerConfig // { RandomizedDelaySec = 1800; };
 
-            # Common fields for every backup entry.
+            lockRetryArgs = [
+              "--retry-lock"
+              "30m"
+            ];
+
             mkBackup = name: value: {
-              initialize = true;
               paths = value.paths;
               timerConfig = timerConfig value;
               repositoryFile = cfg.defaultRepositoryFile;
@@ -165,7 +168,9 @@
               extraBackupArgs = [
                 "--tag"
                 name
-              ];
+              ]
+              ++ lockRetryArgs;
+              pruneOpts = lockRetryArgs;
             };
           in
           (mapAttrs' (
