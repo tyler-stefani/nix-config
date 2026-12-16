@@ -34,10 +34,6 @@
       nixpkgs.config.allowUnfree = true;
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
 
-      nix.settings = {
-        experimental-features = "nix-command flakes pipe-operators";
-      };
-
       hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 
       services.avahi = {

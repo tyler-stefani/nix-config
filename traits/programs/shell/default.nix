@@ -47,8 +47,8 @@
             src = pkgs.fetchFromGitHub {
               owner = "tyler-stefani";
               repo = "starship";
-              rev = "01a3b811f1f8e9c7196b77ef779d670e2cd5f3ff";
-              hash = "sha256-7axiFSyfv8DiAM2ONQ/CkEu0AVWHnndlVW+4QMyEt60=";
+              rev = "83d5bfc93e7c954cbbbe37665ff7f50a77c60f5e";
+              hash = "sha256-7KKUKJLK2StEWxTnYJx5/XjIwrF+9kRkaheWrerkdRg=";
             };
           }
         ];
