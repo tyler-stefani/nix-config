@@ -133,9 +133,13 @@ with lib;
       traits = with traits; [
         programs.git-work
         programs.multiplexer
+        services.multiplexer
       ];
       config = {
-        home.homeDirectory = mkForce "/Users/tylerstefani";
+        home = {
+          username = mkForce "tylerstefani";
+          homeDirectory = mkForce "/Users/tylerstefani";
+        };
       };
     };
   };

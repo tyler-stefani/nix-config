@@ -42,9 +42,13 @@ in
   config.flake = {
     homeConfigurations = mapAttrs (
       name: value:
-      inputs.home-manager.lib.homeManagerConfiguration {
+      let
         pkgs = import inputs.nixpkgs { inherit (value) system; };
+      in
+      inputs.home-manager.lib.homeManagerConfiguration {
+        inherit pkgs;
         extraSpecialArgs = {
+          hostPlatform = pkgs.stdenv.hostPlatform;
           nixpkgs-unstable = import inputs.nixpkgs-unstable { inherit (value) system; };
           herdr = inputs.herdr-app.packages.${value.system} or { };
         };
@@ -52,8 +56,10 @@ in
           inputs.nixvim.homeModules.nixvim
           inputs.stylix.homeModules.stylix
           inputs.nix-index-database.homeModules.default
-          inputs.rex.homeManagerModules.default
           value.config
+        ]
+        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
+          inputs.rex.homeManagerModules.default
         ]
         ++ builtins.attrValues config.flake.homeModules
         ++ selectTraits "home" value.traits;

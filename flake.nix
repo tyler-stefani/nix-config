@@ -54,7 +54,6 @@
   outputs =
     {
       self,
-      extras,
       home-manager,
       disko,
       flake-parts,
@@ -71,8 +70,6 @@
         (import-tree ./traits)
         (import-tree ./entities)
       ];
-
-      lab.traits = extras.traits;
 
       systems = [
         "x86_64-linux"

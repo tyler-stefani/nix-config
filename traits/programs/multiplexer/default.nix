@@ -7,6 +7,7 @@
       nixpkgs-unstable,
       herdr,
       pkgs,
+      hostPlatform,
       ...
     }:
     let
@@ -60,12 +61,13 @@
         || darwin
         || builtins.elem system nixpkgs-unstable.herdr-desktop.meta.platforms;
     in
-    {
-      programs.rex = lib.mkIf pkgs.stdenv.isLinux {
+    lib.optionalAttrs hostPlatform.isLinux {
+      programs.rex = {
         enable = true;
         sshGuard = false;
       };
-
+    }
+    // {
       programs.herdr-client = {
         enable = true;
         package = lib.mkIf supported herdrPackage;

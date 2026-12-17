@@ -10,31 +10,32 @@ in
   lab.entities.hosts.coconut = {
     system = "x86_64-linux";
     config = config.lab.traits.attributes.coconut.nixos;
-    traits = with config.lab.traits; [
-      attributes.nixos
-      attributes.container-host
-      attributes.mesh-node
-      attributes.cluster-manager
-      attributes.ssh-server
-      attributes.user-tyler
+    traits =
+      (with config.lab.traits; [
+        attributes.nixos
+        attributes.container-host
+        attributes.mesh-node
+        attributes.cluster-manager
+        attributes.ssh-server
+        attributes.user-tyler
 
-      programs.backups
-      programs.metrics
+        programs.backups
+        programs.metrics
 
-      services.dns
-      services.drive
-      services.feed
-      # services.keep
-      services.local-media
-      services.media
-      services.monitoring
-      services.container-monitoring
-      services.notes
-      services.photos
-      services.proxy
-      services.records
-      services.container-agent
-    ];
+        services.dns
+        services.drive
+        services.feed
+        # services.keep
+        services.media
+        services.monitoring
+        services.container-monitoring
+        services.notes
+        services.photos
+        services.proxy
+        services.records
+        services.container-agent
+      ])
+      ++ [ inputs.extras.traits.services.local-media.nixos ];
     mounts = {
       data = "/home/tyler/shared/safe/data";
       config = "/home/tyler/apps";

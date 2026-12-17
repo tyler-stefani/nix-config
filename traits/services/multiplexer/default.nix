@@ -5,6 +5,7 @@
       pkgs,
       nixpkgs-unstable,
       herdr,
+      hostPlatform,
       ...
     }:
     let
@@ -17,9 +18,10 @@
         else
           nixpkgs-unstable.herdr-core;
     in
-    {
+    lib.optionalAttrs hostPlatform.isLinux {
       services.rex.enable = true;
-
+    }
+    // {
       home.packages = [ herdr-core ];
 
       systemd.user.services.herdr-core = lib.mkIf pkgs.stdenv.isLinux {
