@@ -2,6 +2,7 @@
   lib,
   pkgs,
   config,
+  inputs,
   ...
 }:
 let
@@ -42,11 +43,12 @@ let
     {
       system,
       traits ? [ ],
+      modules ? [ ],
       config ? { },
       deploy ? { },
     }:
     {
-      inherit system deploy;
+      inherit system deploy modules;
       traits = headlessTraits ++ traits;
       config = {
         imports = [
@@ -62,6 +64,7 @@ with lib;
   lab.entities.homes = {
     "${username}@bloob" = mkHome {
       system = "x86_64-linux";
+      modules = [ inputs.rex.homeManagerModules.default ];
       traits = with traits; [
         programs.browser
         programs.graphical-editor
@@ -90,6 +93,7 @@ with lib;
     };
     "${username}@bubblegum" = mkHome {
       system = "x86_64-linux";
+      modules = [ inputs.rex.homeManagerModules.default ];
       traits = with traits; [
         programs.git
         services.multiplexer
@@ -102,6 +106,7 @@ with lib;
     };
     "${username}@coconut" = mkHome {
       system = "x86_64-linux";
+      modules = [ inputs.rex.homeManagerModules.default ];
       traits = with traits; [
         programs.git
         services.multiplexer

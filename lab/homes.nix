@@ -58,9 +58,7 @@ in
           inputs.nix-index-database.homeModules.default
           value.config
         ]
-        ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
-          inputs.rex.homeManagerModules.default
-        ]
+        ++ value.modules
         ++ builtins.attrValues config.flake.homeModules
         ++ selectTraits "home" value.traits;
       }

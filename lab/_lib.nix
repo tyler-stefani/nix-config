@@ -31,6 +31,11 @@ let
       default = { };
       description = "Base configuration module for this entity";
     };
+    modules = mkOption {
+      type = types.listOf types.deferredModule;
+      default = [ ];
+      description = "Additional modules to include for this entity";
+    };
     traits = mkOption {
       type = types.listOf types.raw;
       default = [ ];

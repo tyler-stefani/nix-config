@@ -54,6 +54,7 @@ in
           inputs.stylix.nixosModules.stylix
           value.config
         ]
+        ++ value.modules
         ++ builtins.attrValues config.flake.nixosModules
         ++ selectTraits "nixos" value.traits;
       }

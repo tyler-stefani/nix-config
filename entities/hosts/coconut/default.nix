@@ -35,7 +35,7 @@ in
         services.records
         services.container-agent
       ])
-      ++ [ inputs.extras.traits.services.local-media.nixos ];
+      ++ [ inputs.extras.traits.services.local-media ];
     mounts = {
       data = "/home/tyler/shared/safe/data";
       config = "/home/tyler/apps";
