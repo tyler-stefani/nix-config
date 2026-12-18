@@ -10,7 +10,11 @@
 
       programs.git = {
         enable = true;
-        signing.format = null;
+        signing = {
+          format = "ssh";
+          key = "~/.ssh/id_mldsa44_ed25519.pub";
+          signByDefault = true;
+        };
         settings = {
           user = {
             name = "tyler";
@@ -31,6 +35,11 @@
           user = {
             name = "tyler";
             email = "tyler@notsobad.dev";
+          };
+          signing = {
+            behavior = "own";
+            backend = "ssh";
+            key = "~/.ssh/id_mldsa44_ed25519.pub";
           };
         };
       };
